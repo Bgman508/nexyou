@@ -1,0 +1,113 @@
+{
+  "name": "HealthAppointment",
+  "type": "object",
+  "properties": {
+    "patient_email": {
+      "type": "string",
+      "description": "Patient's email"
+    },
+    "doctor_name": {
+      "type": "string"
+    },
+    "clinic_name": {
+      "type": "string"
+    },
+    "appointment_type": {
+      "type": "string",
+      "enum": [
+        "consultation",
+        "checkup",
+        "emergency",
+        "telehealth",
+        "lab_test"
+      ],
+      "default": "consultation"
+    },
+    "specialty": {
+      "type": "string",
+      "description": "Medical specialty"
+    },
+    "appointment_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "duration_minutes": {
+      "type": "number",
+      "default": 30
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "clinic_address": {
+          "type": "string"
+        },
+        "room_number": {
+          "type": "string"
+        },
+        "virtual_link": {
+          "type": "string"
+        }
+      }
+    },
+    "symptoms": {
+      "type": "string",
+      "description": "Patient-reported symptoms"
+    },
+    "insurance_info": {
+      "type": "object",
+      "properties": {
+        "provider": {
+          "type": "string"
+        },
+        "policy_number": {
+          "type": "string"
+        },
+        "copay": {
+          "type": "number"
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "scheduled",
+        "confirmed",
+        "in_progress",
+        "completed",
+        "cancelled",
+        "rescheduled"
+      ],
+      "default": "scheduled"
+    },
+    "cost": {
+      "type": "number",
+      "description": "Appointment cost in cents"
+    },
+    "notes": {
+      "type": "string",
+      "description": "Doctor's notes after appointment"
+    }
+  },
+  "required": [
+    "patient_email",
+    "doctor_name",
+    "appointment_date"
+  ],
+  "rls": {
+    "read": {
+      "patient_email": "{{user.email}}"
+    },
+    "write": {
+      "$or": [
+        {
+          "patient_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

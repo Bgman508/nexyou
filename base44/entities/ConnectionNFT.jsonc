@@ -1,0 +1,61 @@
+{
+  "name": "ConnectionNFT",
+  "type": "object",
+  "properties": {
+    "owner_email": {
+      "type": "string"
+    },
+    "participant_emails": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "participant_handles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "connection_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "connection_location": {
+      "type": "string"
+    },
+    "token_id": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "owner_email",
+    "participant_emails",
+    "participant_handles",
+    "connection_date"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "owner_email": "{{user.email}}"
+        },
+        {
+          "participant_emails": "{{user.email}}"
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,163 @@
+{
+  "name": "EphemeralConnection",
+  "type": "object",
+  "properties": {
+    "initiator_email": {
+      "type": "string",
+      "description": "User who initiated the ephemeral connection"
+    },
+    "target_email": {
+      "type": "string",
+      "description": "User receiving the connection"
+    },
+    "initiator_handle": {
+      "type": "string",
+      "description": "Initiator's handle"
+    },
+    "target_handle": {
+      "type": "string",
+      "description": "Target's handle"
+    },
+    "shared_data": {
+      "type": "object",
+      "properties": {
+        "initiator_data": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "bio": {
+              "type": "string"
+            },
+            "selected_routes": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        },
+        "target_data": {
+          "type": "object",
+          "properties": {
+            "name": {
+              "type": "string"
+            },
+            "bio": {
+              "type": "string"
+            },
+            "selected_routes": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            }
+          }
+        }
+      },
+      "description": "Limited data shared during ephemeral period"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "mutual_interest",
+        "locked_in",
+        "expired",
+        "blocked"
+      ],
+      "default": "pending",
+      "description": "Connection status"
+    },
+    "expires_at": {
+      "type": "string",
+      "description": "When connection expires (24h default)"
+    },
+    "mutual_lock_in": {
+      "type": "boolean",
+      "default": false,
+      "description": "Both parties agreed to keep connection"
+    },
+    "connection_context": {
+      "type": "object",
+      "properties": {
+        "location": {
+          "type": "string"
+        },
+        "event": {
+          "type": "string"
+        },
+        "method": {
+          "type": "string",
+          "enum": [
+            "qr",
+            "drop_mode",
+            "nfc",
+            "link"
+          ]
+        }
+      }
+    },
+    "chat_messages": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "sender": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          }
+        }
+      },
+      "default": [],
+      "description": "Temporary chat history"
+    },
+    "safety_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Any safety concerns flagged by AI"
+    }
+  },
+  "required": [
+    "initiator_email",
+    "target_email",
+    "initiator_handle",
+    "target_handle"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "initiator_email": "{{user.email}}"
+        },
+        {
+          "target_email": "{{user.email}}"
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "initiator_email": "{{user.email}}"
+        },
+        {
+          "target_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

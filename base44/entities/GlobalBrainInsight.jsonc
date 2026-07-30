@@ -1,0 +1,81 @@
+{
+  "name": "GlobalBrainInsight",
+  "type": "object",
+  "properties": {
+    "insight_type": {
+      "type": "string",
+      "enum": [
+        "disaster_response",
+        "job_market",
+        "social_trends",
+        "health_patterns",
+        "economic_signals"
+      ]
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "confidence_score": {
+      "type": "number",
+      "description": "AI confidence 0-1"
+    },
+    "data_sources": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "What data informed this insight"
+    },
+    "affected_regions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "actionable_recommendations": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
+    "impact_level": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ]
+    },
+    "time_sensitivity": {
+      "type": "string",
+      "enum": [
+        "immediate",
+        "short_term",
+        "long_term"
+      ]
+    },
+    "anonymized_data": {
+      "type": "object",
+      "description": "Statistical patterns without personal info"
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": [
+        "preliminary",
+        "verified",
+        "validated"
+      ],
+      "default": "preliminary"
+    }
+  },
+  "required": [
+    "insight_type",
+    "title",
+    "description",
+    "confidence_score"
+  ]
+}

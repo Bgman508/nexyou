@@ -1,0 +1,45 @@
+{
+  "name": "LoyaltyMembership",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "loyalty_program_id": {
+      "type": "string"
+    },
+    "brand_team_id": {
+      "type": "string"
+    },
+    "points_balance": {
+      "type": "number",
+      "default": 0
+    },
+    "joined_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "user_email",
+    "loyalty_program_id",
+    "brand_team_id"
+  ],
+  "rls": {
+    "read": {
+      "user_email": "{{user.email}}"
+    },
+    "write": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

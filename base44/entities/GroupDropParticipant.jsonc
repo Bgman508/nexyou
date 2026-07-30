@@ -1,0 +1,62 @@
+{
+  "name": "GroupDropParticipant",
+  "type": "object",
+  "properties": {
+    "group_drop_id": {
+      "type": "string",
+      "description": "ID of the group drop this participant belongs to"
+    },
+    "user_email": {
+      "type": "string",
+      "description": "Email of the participant"
+    },
+    "handle": {
+      "type": "string",
+      "description": "Handle of the participant"
+    },
+    "display_name": {
+      "type": "string",
+      "description": "How they want to appear in the group"
+    },
+    "status_message": {
+      "type": "string",
+      "description": "Custom status for this event"
+    },
+    "mood": {
+      "type": "string",
+      "enum": [
+        "open",
+        "networking",
+        "party",
+        "chill",
+        "focused"
+      ],
+      "default": "open",
+      "description": "Current mood in this group"
+    },
+    "avatar_url": {
+      "type": "string",
+      "description": "Avatar URL"
+    },
+    "joined_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When they joined the group"
+    },
+    "last_seen": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When they were last active"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether they're currently in the group"
+    }
+  },
+  "required": [
+    "group_drop_id",
+    "user_email",
+    "handle"
+  ]
+}

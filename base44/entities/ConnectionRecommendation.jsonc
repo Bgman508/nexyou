@@ -1,0 +1,93 @@
+{
+  "name": "ConnectionRecommendation",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User receiving the recommendation"
+    },
+    "recommended_user_email": {
+      "type": "string",
+      "description": "User being recommended"
+    },
+    "recommended_handle": {
+      "type": "string",
+      "description": "Handle of recommended user"
+    },
+    "match_score": {
+      "type": "number",
+      "description": "AI confidence score 0-1"
+    },
+    "match_reasons": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Why this connection is recommended"
+    },
+    "icebreaker_suggestions": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "AI-generated conversation starters"
+    },
+    "shared_context": {
+      "type": "object",
+      "properties": {
+        "mutual_connections": {
+          "type": "number"
+        },
+        "shared_interests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "proximity": {
+          "type": "number"
+        },
+        "event_context": {
+          "type": "string"
+        }
+      },
+      "description": "Context for the recommendation"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "dismissed",
+        "connected"
+      ],
+      "default": "active"
+    },
+    "expires_at": {
+      "type": "string",
+      "description": "When this recommendation expires"
+    }
+  },
+  "required": [
+    "user_email",
+    "recommended_user_email",
+    "recommended_handle",
+    "match_score"
+  ],
+  "rls": {
+    "read": {
+      "user_email": "{{user.email}}"
+    },
+    "write": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

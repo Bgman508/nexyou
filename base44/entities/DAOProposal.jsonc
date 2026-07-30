@@ -1,0 +1,62 @@
+{
+  "name": "DAOProposal",
+  "type": "object",
+  "properties": {
+    "dao_id": {
+      "type": "string"
+    },
+    "proposer_email": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "active",
+        "passed",
+        "failed",
+        "executed"
+      ],
+      "default": "pending"
+    },
+    "votes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "voter_email": {
+            "type": "string"
+          },
+          "choice": {
+            "type": "string",
+            "enum": [
+              "for",
+              "against",
+              "abstain"
+            ]
+          },
+          "voting_power": {
+            "type": "number"
+          }
+        }
+      },
+      "default": []
+    },
+    "end_date": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "dao_id",
+    "proposer_email",
+    "title",
+    "description"
+  ]
+}

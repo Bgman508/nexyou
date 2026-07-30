@@ -1,0 +1,127 @@
+{
+  "name": "Notification",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User receiving the notification"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "connection_request",
+        "new_message",
+        "payment_received",
+        "drop_mode_nearby",
+        "event_invite",
+        "nft_airdrop",
+        "dao_proposal",
+        "ai_insight",
+        "safety_alert",
+        "system_update"
+      ],
+      "description": "Type of notification"
+    },
+    "title": {
+      "type": "string",
+      "description": "Notification title"
+    },
+    "message": {
+      "type": "string",
+      "description": "Notification content"
+    },
+    "data": {
+      "type": "object",
+      "properties": {
+        "sender_handle": {
+          "type": "string"
+        },
+        "sender_email": {
+          "type": "string"
+        },
+        "amount": {
+          "type": "number"
+        },
+        "location": {
+          "type": "string"
+        },
+        "action_url": {
+          "type": "string"
+        },
+        "expires_at": {
+          "type": "string"
+        },
+        "priority": {
+          "type": "string",
+          "enum": [
+            "low",
+            "normal",
+            "high",
+            "urgent"
+          ]
+        }
+      },
+      "description": "Additional notification data"
+    },
+    "is_read": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether notification has been read"
+    },
+    "is_pushed": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether push notification was sent"
+    },
+    "delivery_status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "delivered",
+        "failed",
+        "expired"
+      ],
+      "default": "pending"
+    },
+    "channels": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "in_app",
+          "push",
+          "email",
+          "sms",
+          "webhook"
+        ]
+      },
+      "default": [
+        "in_app"
+      ],
+      "description": "Delivery channels for this notification"
+    }
+  },
+  "required": [
+    "user_email",
+    "type",
+    "title",
+    "message"
+  ],
+  "rls": {
+    "read": {
+      "user_email": "{{user.email}}"
+    },
+    "write": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

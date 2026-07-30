@@ -1,0 +1,95 @@
+{
+  "name": "QRCode",
+  "type": "object",
+  "properties": {
+    "handle_id": {
+      "type": "string",
+      "description": "Handle this QR code belongs to"
+    },
+    "name": {
+      "type": "string",
+      "description": "QR code name/label"
+    },
+    "design": {
+      "type": "object",
+      "properties": {
+        "style": {
+          "type": "string",
+          "enum": [
+            "square",
+            "round",
+            "dots",
+            "artistic"
+          ],
+          "default": "square"
+        },
+        "colors": {
+          "type": "object",
+          "properties": {
+            "foreground": {
+              "type": "string",
+              "default": "#000000"
+            },
+            "background": {
+              "type": "string",
+              "default": "#FFFFFF"
+            },
+            "gradient": {
+              "type": "boolean",
+              "default": false
+            }
+          }
+        },
+        "logo": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "url": {
+              "type": "string"
+            },
+            "size": {
+              "type": "number",
+              "default": 20
+            }
+          }
+        },
+        "frame": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": false
+            },
+            "text": {
+              "type": "string"
+            },
+            "color": {
+              "type": "string",
+              "default": "#000000"
+            }
+          }
+        }
+      }
+    },
+    "size": {
+      "type": "number",
+      "default": 300,
+      "description": "QR code size in pixels"
+    },
+    "scan_count": {
+      "type": "number",
+      "default": 0
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "handle_id",
+    "name"
+  ]
+}

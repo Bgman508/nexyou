@@ -1,0 +1,131 @@
+{
+  "name": "Moment",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User who created the moment"
+    },
+    "user_handle": {
+      "type": "string",
+      "description": "Handle of the user"
+    },
+    "content": {
+      "type": "string",
+      "description": "Text content of the moment"
+    },
+    "media_urls": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Photos/videos attached"
+    },
+    "moment_type": {
+      "type": "string",
+      "enum": [
+        "status",
+        "location",
+        "achievement",
+        "question",
+        "event"
+      ],
+      "default": "status",
+      "description": "Type of moment"
+    },
+    "visibility": {
+      "type": "string",
+      "enum": [
+        "connections",
+        "recent",
+        "group",
+        "public"
+      ],
+      "default": "connections",
+      "description": "Who can see this moment"
+    },
+    "visible_to": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Specific users who can see this"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "place_name": {
+          "type": "string"
+        }
+      },
+      "description": "Location where moment was created"
+    },
+    "expires_at": {
+      "type": "string",
+      "description": "When this moment expires (24h default)"
+    },
+    "reactions": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "user_email": {
+            "type": "string"
+          },
+          "reaction": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          }
+        }
+      },
+      "default": [],
+      "description": "Reactions from other users"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "user_email",
+    "user_handle",
+    "content"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "visibility": "public"
+        },
+        {
+          "visible_to": "{{user.email}}"
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

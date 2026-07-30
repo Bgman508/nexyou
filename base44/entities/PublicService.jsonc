@@ -1,0 +1,105 @@
+{
+  "name": "PublicService",
+  "type": "object",
+  "properties": {
+    "service_name": {
+      "type": "string"
+    },
+    "government_agency": {
+      "type": "string"
+    },
+    "country": {
+      "type": "string"
+    },
+    "service_type": {
+      "type": "string",
+      "enum": [
+        "utility",
+        "tax",
+        "dmv",
+        "court",
+        "permit",
+        "license",
+        "fine",
+        "parking"
+      ]
+    },
+    "payment_enabled": {
+      "type": "boolean",
+      "default": true
+    },
+    "accepted_currencies": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "USD"
+      ]
+    },
+    "fee_structure": {
+      "type": "object",
+      "properties": {
+        "base_fee": {
+          "type": "number"
+        },
+        "processing_fee": {
+          "type": "number"
+        },
+        "late_fee": {
+          "type": "number"
+        }
+      }
+    },
+    "required_documents": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "processing_time": {
+      "type": "string",
+      "description": "e.g., '5-7 business days'"
+    },
+    "contact_info": {
+      "type": "object",
+      "properties": {
+        "phone": {
+          "type": "string"
+        },
+        "email": {
+          "type": "string"
+        },
+        "website": {
+          "type": "string"
+        },
+        "office_hours": {
+          "type": "string"
+        }
+      }
+    },
+    "api_endpoint": {
+      "type": "string",
+      "description": "Government API for this service"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "service_name",
+    "government_agency",
+    "country",
+    "service_type"
+  ],
+  "rls": {
+    "read": true,
+    "write": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

@@ -1,0 +1,32 @@
+{
+  "name": "LoyaltyProgram",
+  "type": "object",
+  "properties": {
+    "brand_team_id": {
+      "type": "string",
+      "description": "The Team ID of the brand"
+    },
+    "program_name": {
+      "type": "string",
+      "default": "Rewards Program"
+    },
+    "description": {
+      "type": "string"
+    },
+    "welcome_perk_id": {
+      "type": "string",
+      "description": "A perk given upon joining"
+    },
+    "points_per_dollar": {
+      "type": "number",
+      "default": 1
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "brand_team_id"
+  ]
+}

@@ -1,0 +1,104 @@
+{
+  "name": "ShoutMessage",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User who sent the shout"
+    },
+    "user_handle": {
+      "type": "string",
+      "description": "Handle of the user"
+    },
+    "content": {
+      "type": "string",
+      "description": "Shout message content"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "radius": {
+          "type": "number",
+          "default": 200
+        },
+        "location_name": {
+          "type": "string"
+        }
+      },
+      "description": "Where the shout was sent from"
+    },
+    "shout_type": {
+      "type": "string",
+      "enum": [
+        "general",
+        "event",
+        "emergency",
+        "question",
+        "announcement"
+      ],
+      "default": "general",
+      "description": "Type of shout"
+    },
+    "visibility_radius": {
+      "type": "number",
+      "default": 200,
+      "description": "How far the shout reaches in meters"
+    },
+    "expires_at": {
+      "type": "string",
+      "description": "When this shout expires (default 1h)"
+    },
+    "responses": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "responder_email": {
+            "type": "string"
+          },
+          "responder_handle": {
+            "type": "string"
+          },
+          "response": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          }
+        }
+      },
+      "default": [],
+      "description": "Responses to this shout"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "user_email",
+    "user_handle",
+    "content"
+  ],
+  "rls": {
+    "read": true,
+    "write": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

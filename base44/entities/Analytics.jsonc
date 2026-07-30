@@ -1,0 +1,46 @@
+{
+  "name": "Analytics",
+  "type": "object",
+  "properties": {
+    "handle_id": {
+      "type": "string",
+      "description": "ID of the handle this analytics data belongs to"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "view",
+        "click",
+        "share",
+        "connect_request"
+      ],
+      "description": "Type of event"
+    },
+    "visitor_info": {
+      "type": "object",
+      "properties": {
+        "ip": {
+          "type": "string"
+        },
+        "user_agent": {
+          "type": "string"
+        },
+        "referrer": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        }
+      },
+      "description": "Visitor information"
+    },
+    "route_clicked": {
+      "type": "string",
+      "description": "Which route was clicked (for click events)"
+    }
+  },
+  "required": [
+    "handle_id",
+    "event_type"
+  ]
+}

@@ -1,0 +1,125 @@
+{
+  "name": "Transaction",
+  "type": "object",
+  "properties": {
+    "merchant_id": {
+      "type": "string"
+    },
+    "customer_email": {
+      "type": "string"
+    },
+    "customer_handle": {
+      "type": "string"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Amount in smallest currency unit (cents)"
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD"
+    },
+    "converted_amount": {
+      "type": "number",
+      "description": "Amount in merchant's preferred currency"
+    },
+    "exchange_rate": {
+      "type": "number",
+      "default": 1
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "nexyou_wallet",
+        "crypto",
+        "bank_transfer",
+        "credit_card"
+      ]
+    },
+    "transaction_type": {
+      "type": "string",
+      "enum": [
+        "purchase",
+        "refund",
+        "tip",
+        "donation"
+      ]
+    },
+    "items": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string"
+          },
+          "quantity": {
+            "type": "number"
+          },
+          "price": {
+            "type": "number"
+          },
+          "category": {
+            "type": "string"
+          }
+        }
+      },
+      "default": []
+    },
+    "loyalty_points_earned": {
+      "type": "number",
+      "default": 0
+    },
+    "loyalty_points_used": {
+      "type": "number",
+      "default": 0
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "completed",
+        "failed",
+        "refunded"
+      ],
+      "default": "pending"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "country": {
+          "type": "string"
+        }
+      }
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "receipt_url": {
+          "type": "string"
+        },
+        "notes": {
+          "type": "string"
+        },
+        "tax_amount": {
+          "type": "number"
+        },
+        "tip_amount": {
+          "type": "number"
+        }
+      }
+    }
+  },
+  "required": [
+    "merchant_id",
+    "customer_email",
+    "amount",
+    "currency"
+  ]
+}

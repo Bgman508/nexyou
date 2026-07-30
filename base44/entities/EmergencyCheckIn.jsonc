@@ -1,0 +1,99 @@
+{
+  "name": "EmergencyCheckIn",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User making the check-in"
+    },
+    "user_handle": {
+      "type": "string",
+      "description": "Handle of the user"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "safe",
+        "injured",
+        "missing",
+        "helping",
+        "evacuating"
+      ],
+      "description": "Current safety status"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "accuracy": {
+          "type": "number"
+        },
+        "location_name": {
+          "type": "string"
+        }
+      },
+      "description": "Last known location"
+    },
+    "emergency_type": {
+      "type": "string",
+      "enum": [
+        "natural_disaster",
+        "accident",
+        "fire",
+        "medical",
+        "security",
+        "weather",
+        "other"
+      ],
+      "description": "Type of emergency"
+    },
+    "message": {
+      "type": "string",
+      "description": "Optional message about their status"
+    },
+    "needs_help": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether they need assistance"
+    },
+    "can_help_others": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether they can help others"
+    },
+    "emergency_contacts_notified": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Emergency contacts who have been notified"
+    },
+    "verification_method": {
+      "type": "string",
+      "enum": [
+        "biometric",
+        "photo",
+        "video",
+        "voice",
+        "location"
+      ],
+      "description": "How this check-in was verified"
+    },
+    "expires_at": {
+      "type": "string",
+      "description": "When this check-in expires and needs to be refreshed"
+    }
+  },
+  "required": [
+    "user_email",
+    "user_handle",
+    "status",
+    "emergency_type"
+  ]
+}

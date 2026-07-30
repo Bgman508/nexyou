@@ -1,0 +1,151 @@
+{
+  "name": "PrivacyProfile",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User this privacy profile belongs to"
+    },
+    "current_mode": {
+      "type": "string",
+      "enum": [
+        "personal",
+        "business",
+        "ghost",
+        "anonymous"
+      ],
+      "default": "personal"
+    },
+    "modes": {
+      "type": "object",
+      "properties": {
+        "personal": {
+          "type": "object",
+          "properties": {
+            "show_real_name": {
+              "type": "boolean",
+              "default": true
+            },
+            "show_location": {
+              "type": "boolean",
+              "default": true
+            },
+            "allow_messages": {
+              "type": "boolean",
+              "default": true
+            },
+            "visible_to": {
+              "type": "string",
+              "enum": [
+                "everyone",
+                "connections",
+                "verified_only"
+              ],
+              "default": "everyone"
+            }
+          }
+        },
+        "business": {
+          "type": "object",
+          "properties": {
+            "show_company": {
+              "type": "boolean",
+              "default": true
+            },
+            "show_title": {
+              "type": "boolean",
+              "default": true
+            },
+            "allow_business_messages": {
+              "type": "boolean",
+              "default": true
+            },
+            "networking_mode": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
+        "ghost": {
+          "type": "object",
+          "properties": {
+            "invisible_to_others": {
+              "type": "boolean",
+              "default": true
+            },
+            "no_location_tracking": {
+              "type": "boolean",
+              "default": true
+            },
+            "no_message_history": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        },
+        "anonymous": {
+          "type": "object",
+          "properties": {
+            "random_avatar": {
+              "type": "boolean",
+              "default": true
+            },
+            "no_persistent_id": {
+              "type": "boolean",
+              "default": true
+            },
+            "encrypted_everything": {
+              "type": "boolean",
+              "default": true
+            }
+          }
+        }
+      }
+    },
+    "data_consent": {
+      "type": "object",
+      "properties": {
+        "analytics": {
+          "type": "boolean",
+          "default": false
+        },
+        "personalization": {
+          "type": "boolean",
+          "default": true
+        },
+        "third_party_sharing": {
+          "type": "boolean",
+          "default": false
+        },
+        "marketing": {
+          "type": "boolean",
+          "default": false
+        }
+      }
+    },
+    "blockchain_identity": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "wallet_address": {
+          "type": "string"
+        },
+        "verification_level": {
+          "type": "string",
+          "enum": [
+            "basic",
+            "verified",
+            "premium"
+          ],
+          "default": "basic"
+        }
+      }
+    }
+  },
+  "required": [
+    "user_email"
+  ]
+}

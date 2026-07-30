@@ -1,0 +1,87 @@
+{
+  "name": "Connection",
+  "type": "object",
+  "properties": {
+    "initiator_email": {
+      "type": "string",
+      "description": "Email of user who initiated connection"
+    },
+    "target_email": {
+      "type": "string",
+      "description": "Email of user being connected to"
+    },
+    "initiator_handle": {
+      "type": "string",
+      "description": "Handle of initiator"
+    },
+    "target_handle": {
+      "type": "string",
+      "description": "Handle of target"
+    },
+    "connection_type": {
+      "type": "string",
+      "enum": [
+        "qr_scan",
+        "drop_mode",
+        "group_drop",
+        "link_click"
+      ],
+      "description": "How the connection was made"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "city": {
+          "type": "string"
+        },
+        "country": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        }
+      },
+      "description": "Where connection happened"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "event_name": {
+          "type": "string"
+        },
+        "group_code": {
+          "type": "string"
+        },
+        "mutual_friends": {
+          "type": "number"
+        }
+      },
+      "description": "Additional connection context"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "accepted",
+        "blocked"
+      ],
+      "default": "accepted",
+      "description": "Connection status"
+    },
+    "interaction_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of times they've interacted"
+    }
+  },
+  "required": [
+    "initiator_email",
+    "target_email",
+    "initiator_handle",
+    "target_handle",
+    "connection_type"
+  ]
+}

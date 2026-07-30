@@ -1,0 +1,127 @@
+{
+  "name": "AIProfile",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User's email"
+    },
+    "current_mood": {
+      "type": "string",
+      "enum": [
+        "energetic",
+        "focused",
+        "social",
+        "creative",
+        "chill",
+        "professional",
+        "adventurous",
+        "contemplative"
+      ],
+      "default": "social",
+      "description": "AI-detected current mood"
+    },
+    "mood_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "mood": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          },
+          "confidence": {
+            "type": "number"
+          },
+          "triggers": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        }
+      },
+      "default": [],
+      "description": "Historical mood data"
+    },
+    "interests": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "AI-detected interests from behavior"
+    },
+    "personality_traits": {
+      "type": "object",
+      "properties": {
+        "extroversion": {
+          "type": "number",
+          "default": 0.5
+        },
+        "openness": {
+          "type": "number",
+          "default": 0.5
+        },
+        "creativity": {
+          "type": "number",
+          "default": 0.5
+        },
+        "professionalism": {
+          "type": "number",
+          "default": 0.5
+        }
+      },
+      "description": "AI-analyzed personality dimensions"
+    },
+    "connection_preferences": {
+      "type": "object",
+      "properties": {
+        "preferred_connection_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "ideal_conversation_topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "networking_goals": {
+          "type": "string"
+        }
+      },
+      "description": "Learned preferences for connections"
+    },
+    "context_data": {
+      "type": "object",
+      "properties": {
+        "current_location_type": {
+          "type": "string"
+        },
+        "time_of_day_patterns": {
+          "type": "object"
+        },
+        "recent_activities": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "Current context for mood detection"
+    },
+    "ai_enabled": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether AI features are enabled"
+    }
+  },
+  "required": [
+    "user_email"
+  ]
+}

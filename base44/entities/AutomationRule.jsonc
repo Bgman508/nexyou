@@ -1,0 +1,113 @@
+{
+  "name": "AutomationRule",
+  "type": "object",
+  "properties": {
+    "handle_id": {
+      "type": "string",
+      "description": "ID of the handle this rule belongs to"
+    },
+    "name": {
+      "type": "string",
+      "description": "User-friendly name for the rule"
+    },
+    "trigger_type": {
+      "type": "string",
+      "enum": [
+        "schedule",
+        "location",
+        "event",
+        "qr_scan_context"
+      ],
+      "description": "What triggers this automation"
+    },
+    "trigger_config": {
+      "type": "object",
+      "description": "Configuration for the trigger",
+      "properties": {
+        "schedule": {
+          "type": "object",
+          "properties": {
+            "days": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "start_time": {
+              "type": "string"
+            },
+            "end_time": {
+              "type": "string"
+            },
+            "timezone": {
+              "type": "string"
+            }
+          }
+        },
+        "location": {
+          "type": "object",
+          "properties": {
+            "latitude": {
+              "type": "number"
+            },
+            "longitude": {
+              "type": "number"
+            },
+            "radius": {
+              "type": "number"
+            },
+            "name": {
+              "type": "string"
+            }
+          }
+        },
+        "event": {
+          "type": "object",
+          "properties": {
+            "start_date": {
+              "type": "string"
+            },
+            "end_date": {
+              "type": "string"
+            },
+            "event_name": {
+              "type": "string"
+            }
+          }
+        }
+      }
+    },
+    "action": {
+      "type": "object",
+      "description": "What action to take when triggered",
+      "properties": {
+        "route_type": {
+          "type": "string"
+        },
+        "route_value": {
+          "type": "string"
+        },
+        "custom_message": {
+          "type": "string"
+        }
+      }
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether this rule is currently active"
+    },
+    "priority": {
+      "type": "number",
+      "default": 0,
+      "description": "Priority when multiple rules match (higher = more priority)"
+    }
+  },
+  "required": [
+    "handle_id",
+    "name",
+    "trigger_type",
+    "trigger_config",
+    "action"
+  ]
+}

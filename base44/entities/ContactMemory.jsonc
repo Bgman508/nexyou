@@ -1,0 +1,145 @@
+{
+  "name": "ContactMemory",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User who owns this memory"
+    },
+    "contact_email": {
+      "type": "string",
+      "description": "The contact this memory is about"
+    },
+    "contact_handle": {
+      "type": "string",
+      "description": "Handle of the contact"
+    },
+    "memory_data": {
+      "type": "object",
+      "properties": {
+        "meeting_location": {
+          "type": "string"
+        },
+        "meeting_date": {
+          "type": "string"
+        },
+        "conversation_topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "shared_interests": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "context": {
+          "type": "string"
+        },
+        "mutual_connections": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "event_name": {
+          "type": "string"
+        }
+      },
+      "description": "AI-captured meeting context"
+    },
+    "interaction_history": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "date": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string"
+          },
+          "details": {
+            "type": "string"
+          }
+        }
+      },
+      "default": [],
+      "description": "History of interactions"
+    },
+    "ai_insights": {
+      "type": "object",
+      "properties": {
+        "relationship_strength": {
+          "type": "number"
+        },
+        "communication_style": {
+          "type": "string"
+        },
+        "preferred_topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "follow_up_suggestions": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "suggestion_text": {
+                "type": "string"
+              },
+              "draft_message": {
+                "type": "string"
+              },
+              "send_at": {
+                "type": "string"
+              }
+            }
+          },
+          "default": []
+        },
+        "smart_tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "default": []
+        },
+        "summary": {
+          "type": "string"
+        }
+      },
+      "description": "AI analysis of the relationship"
+    },
+    "last_updated": {
+      "type": "string",
+      "description": "When this memory was last updated"
+    }
+  },
+  "required": [
+    "user_email",
+    "contact_email",
+    "contact_handle"
+  ],
+  "rls": {
+    "read": {
+      "user_email": "{{user.email}}"
+    },
+    "write": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

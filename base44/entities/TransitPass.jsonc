@@ -1,0 +1,104 @@
+{
+  "name": "TransitPass",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User who owns this transit pass"
+    },
+    "city": {
+      "type": "string",
+      "description": "City/region this pass is for"
+    },
+    "country": {
+      "type": "string",
+      "description": "Country this pass is valid in"
+    },
+    "pass_type": {
+      "type": "string",
+      "enum": [
+        "subway",
+        "bus",
+        "scooter",
+        "bike",
+        "toll",
+        "parking",
+        "universal"
+      ],
+      "default": "universal"
+    },
+    "pass_id": {
+      "type": "string",
+      "description": "Unique identifier for this pass"
+    },
+    "balance": {
+      "type": "number",
+      "default": 0,
+      "description": "Current balance in local currency cents"
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD"
+    },
+    "auto_reload": {
+      "type": "boolean",
+      "default": true
+    },
+    "reload_threshold": {
+      "type": "number",
+      "default": 500
+    },
+    "reload_amount": {
+      "type": "number",
+      "default": 2000
+    },
+    "recent_trips": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "location": {
+            "type": "string"
+          },
+          "amount": {
+            "type": "number"
+          },
+          "trip_type": {
+            "type": "string"
+          }
+        }
+      },
+      "default": []
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "user_email",
+    "city",
+    "country"
+  ],
+  "rls": {
+    "read": {
+      "user_email": "{{user.email}}"
+    },
+    "write": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

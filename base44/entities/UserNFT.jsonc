@@ -1,0 +1,62 @@
+{
+  "name": "UserNFT",
+  "type": "object",
+  "properties": {
+    "owner_email": {
+      "type": "string"
+    },
+    "collection_id": {
+      "type": "string"
+    },
+    "token_id": {
+      "type": "number"
+    },
+    "collection_name": {
+      "type": "string"
+    },
+    "nft_name": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "minted_date": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "acquisition_method": {
+      "type": "string",
+      "enum": [
+        "airdrop",
+        "purchase",
+        "gift"
+      ],
+      "default": "airdrop"
+    }
+  },
+  "required": [
+    "owner_email",
+    "collection_id",
+    "token_id"
+  ],
+  "rls": {
+    "read": {
+      "owner_email": "{{user.email}}"
+    },
+    "write": {
+      "$or": [
+        {
+          "owner_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

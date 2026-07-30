@@ -1,0 +1,101 @@
+{
+  "name": "GlobalDataPlan",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User who owns this plan"
+    },
+    "plan_type": {
+      "type": "string",
+      "enum": [
+        "pay_as_you_go",
+        "monthly",
+        "unlimited",
+        "emergency_only"
+      ],
+      "description": "Type of data plan"
+    },
+    "current_carrier": {
+      "type": "string",
+      "description": "Currently active carrier"
+    },
+    "available_carriers": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "carrier_name": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "signal_strength": {
+            "type": "number"
+          },
+          "data_speed": {
+            "type": "string"
+          },
+          "cost_per_mb": {
+            "type": "number"
+          }
+        }
+      },
+      "default": [],
+      "description": "Available carriers in current location"
+    },
+    "usage_stats": {
+      "type": "object",
+      "properties": {
+        "data_used_mb": {
+          "type": "number",
+          "default": 0
+        },
+        "countries_visited": {
+          "type": "number",
+          "default": 0
+        },
+        "carriers_used": {
+          "type": "number",
+          "default": 0
+        },
+        "total_cost": {
+          "type": "number",
+          "default": 0
+        }
+      }
+    },
+    "emergency_mode": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether emergency-only mode is active"
+    },
+    "auto_switch": {
+      "type": "boolean",
+      "default": true,
+      "description": "Automatically switch to best carrier"
+    }
+  },
+  "required": [
+    "user_email",
+    "plan_type"
+  ],
+  "rls": {
+    "read": {
+      "user_email": "{{user.email}}"
+    },
+    "write": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,84 @@
+{
+  "name": "Perk",
+  "type": "object",
+  "properties": {
+    "partner_name": {
+      "type": "string"
+    },
+    "title": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "discount",
+        "free_item",
+        "vip_access",
+        "exclusive_content"
+      ]
+    },
+    "code": {
+      "type": "string",
+      "description": "Redemption code, if any"
+    },
+    "valid_until": {
+      "type": "string",
+      "format": "date"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "location_specific": {
+      "type": "boolean",
+      "default": false
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "name": {
+          "type": "string"
+        },
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        }
+      }
+    },
+    "required_tier": {
+      "type": "string",
+      "enum": [
+        "all",
+        "premium",
+        "verified_creator"
+      ],
+      "default": "all"
+    },
+    "redemption_limit": {
+      "type": "number",
+      "description": "Total number of times this perk can be redeemed"
+    },
+    "redemption_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "partner_name",
+    "title",
+    "type"
+  ],
+  "rls": {
+    "read": true,
+    "write": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

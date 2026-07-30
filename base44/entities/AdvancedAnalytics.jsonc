@@ -1,0 +1,78 @@
+{
+  "name": "AdvancedAnalytics",
+  "type": "object",
+  "properties": {
+    "handle_id": {
+      "type": "string",
+      "description": "Handle this analytics data belongs to"
+    },
+    "date": {
+      "type": "string",
+      "description": "Date in YYYY-MM-DD format"
+    },
+    "metrics": {
+      "type": "object",
+      "properties": {
+        "total_views": {
+          "type": "number",
+          "default": 0
+        },
+        "unique_visitors": {
+          "type": "number",
+          "default": 0
+        },
+        "total_clicks": {
+          "type": "number",
+          "default": 0
+        },
+        "conversion_rate": {
+          "type": "number",
+          "default": 0
+        },
+        "bounce_rate": {
+          "type": "number",
+          "default": 0
+        },
+        "avg_session_duration": {
+          "type": "number",
+          "default": 0
+        }
+      }
+    },
+    "demographics": {
+      "type": "object",
+      "properties": {
+        "countries": {
+          "type": "object"
+        },
+        "cities": {
+          "type": "object"
+        },
+        "devices": {
+          "type": "object"
+        },
+        "browsers": {
+          "type": "object"
+        },
+        "referrers": {
+          "type": "object"
+        }
+      }
+    },
+    "route_performance": {
+      "type": "object",
+      "description": "Performance metrics per route type"
+    },
+    "peak_hours": {
+      "type": "array",
+      "items": {
+        "type": "number"
+      },
+      "description": "Hourly traffic distribution"
+    }
+  },
+  "required": [
+    "handle_id",
+    "date"
+  ]
+}

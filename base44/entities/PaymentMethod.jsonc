@@ -1,0 +1,81 @@
+{
+  "name": "PaymentMethod",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Owner's email"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "venmo",
+        "cashapp",
+        "paypal",
+        "stripe",
+        "bitcoin",
+        "ethereum",
+        "zelle",
+        "apple_pay",
+        "google_pay"
+      ],
+      "description": "Payment method type"
+    },
+    "display_name": {
+      "type": "string",
+      "description": "Display name (e.g., @username or 'My Visa')"
+    },
+    "address": {
+      "type": "string",
+      "description": "Payment address/username/token"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "is_primary": {
+      "type": "boolean",
+      "default": false
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "last4": {
+          "type": "string"
+        },
+        "brand": {
+          "type": "string"
+        },
+        "exp_month": {
+          "type": "number"
+        },
+        "exp_year": {
+          "type": "number"
+        }
+      },
+      "description": "Additional data, e.g., for stored cards"
+    }
+  },
+  "required": [
+    "user_email",
+    "type",
+    "display_name"
+  ],
+  "rls": {
+    "read": {
+      "user_email": "{{user.email}}"
+    },
+    "write": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

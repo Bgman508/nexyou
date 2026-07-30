@@ -1,0 +1,40 @@
+{
+  "name": "ConnectionRequest",
+  "type": "object",
+  "properties": {
+    "handle_id": {
+      "type": "string",
+      "description": "The ID of the handle that received the request"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "qr",
+        "link",
+        "nfc"
+      ],
+      "description": "How the connection was initiated"
+    },
+    "message": {
+      "type": "string",
+      "description": "An optional message from the requester"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "accepted",
+        "ignored"
+      ],
+      "default": "pending"
+    },
+    "requester_info": {
+      "type": "string",
+      "description": "A display name or identifier for the requester (e.g., 'From a visitor in San Francisco')"
+    }
+  },
+  "required": [
+    "handle_id",
+    "source"
+  ]
+}

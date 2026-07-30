@@ -1,0 +1,127 @@
+{
+  "name": "Payment",
+  "type": "object",
+  "properties": {
+    "sender_email": {
+      "type": "string",
+      "description": "Email of person sending payment"
+    },
+    "recipient_email": {
+      "type": "string",
+      "description": "Email of person receiving payment"
+    },
+    "sender_handle": {
+      "type": "string",
+      "description": "Handle of sender"
+    },
+    "recipient_handle": {
+      "type": "string",
+      "description": "Handle of recipient"
+    },
+    "amount": {
+      "type": "number",
+      "description": "Payment amount in cents"
+    },
+    "currency": {
+      "type": "string",
+      "default": "USD",
+      "description": "Payment currency"
+    },
+    "payment_method": {
+      "type": "string",
+      "enum": [
+        "venmo",
+        "cashapp",
+        "paypal",
+        "stripe",
+        "bitcoin",
+        "ethereum",
+        "zelle"
+      ],
+      "description": "Payment method used"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "completed",
+        "failed",
+        "cancelled"
+      ],
+      "default": "pending"
+    },
+    "message": {
+      "type": "string",
+      "description": "Optional message with payment"
+    },
+    "payment_type": {
+      "type": "string",
+      "enum": [
+        "tip",
+        "purchase",
+        "request",
+        "invoice",
+        "donation"
+      ],
+      "description": "Type of payment"
+    },
+    "metadata": {
+      "type": "object",
+      "properties": {
+        "connection_context": {
+          "type": "string"
+        },
+        "event_name": {
+          "type": "string"
+        },
+        "location": {
+          "type": "string"
+        },
+        "external_transaction_id": {
+          "type": "string"
+        }
+      },
+      "description": "Additional payment context"
+    },
+    "processing_fee": {
+      "type": "number",
+      "default": 0,
+      "description": "Platform fee in cents"
+    }
+  },
+  "required": [
+    "sender_email",
+    "recipient_email",
+    "sender_handle",
+    "recipient_handle",
+    "amount",
+    "payment_method"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "sender_email": "{{user.email}}"
+        },
+        {
+          "recipient_email": "{{user.email}}"
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "sender_email": "{{user.email}}"
+        },
+        {
+          "recipient_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

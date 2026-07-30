@@ -1,0 +1,42 @@
+{
+  "name": "RedeemedPerk",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "perk_id": {
+      "type": "string"
+    },
+    "redeemed_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "redemption_code": {
+      "type": "string",
+      "description": "Unique code used for this specific redemption"
+    }
+  },
+  "required": [
+    "user_email",
+    "perk_id",
+    "redeemed_at"
+  ],
+  "rls": {
+    "read": {
+      "user_email": "{{user.email}}"
+    },
+    "write": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

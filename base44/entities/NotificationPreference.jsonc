@@ -1,0 +1,168 @@
+{
+  "name": "NotificationPreference",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User these preferences belong to"
+    },
+    "notification_types": {
+      "type": "object",
+      "properties": {
+        "connection_request": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "channels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [
+                "in_app",
+                "push"
+              ]
+            }
+          }
+        },
+        "new_message": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "channels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [
+                "in_app",
+                "push"
+              ]
+            }
+          }
+        },
+        "payment_received": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "channels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [
+                "in_app",
+                "push",
+                "email"
+              ]
+            }
+          }
+        },
+        "drop_mode_nearby": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "channels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [
+                "in_app",
+                "push"
+              ]
+            }
+          }
+        },
+        "ai_insight": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "channels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [
+                "in_app"
+              ]
+            }
+          }
+        },
+        "safety_alert": {
+          "type": "object",
+          "properties": {
+            "enabled": {
+              "type": "boolean",
+              "default": true
+            },
+            "channels": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              },
+              "default": [
+                "in_app",
+                "push",
+                "sms"
+              ]
+            }
+          }
+        }
+      },
+      "default": {}
+    },
+    "quiet_hours": {
+      "type": "object",
+      "properties": {
+        "enabled": {
+          "type": "boolean",
+          "default": false
+        },
+        "start_time": {
+          "type": "string",
+          "default": "22:00"
+        },
+        "end_time": {
+          "type": "string",
+          "default": "08:00"
+        },
+        "timezone": {
+          "type": "string",
+          "default": "UTC"
+        }
+      }
+    },
+    "emergency_override": {
+      "type": "boolean",
+      "default": true,
+      "description": "Allow emergency notifications during quiet hours"
+    }
+  },
+  "required": [
+    "user_email"
+  ],
+  "rls": {
+    "read": {
+      "user_email": "{{user.email}}"
+    },
+    "write": {
+      "user_email": "{{user.email}}"
+    }
+  }
+}

@@ -1,0 +1,86 @@
+{
+  "name": "Lead",
+  "type": "object",
+  "properties": {
+    "handle_id": {
+      "type": "string",
+      "description": "Handle that captured this lead"
+    },
+    "email": {
+      "type": "string",
+      "description": "Lead's email address"
+    },
+    "name": {
+      "type": "string",
+      "description": "Lead's name"
+    },
+    "phone": {
+      "type": "string",
+      "description": "Lead's phone number"
+    },
+    "company": {
+      "type": "string",
+      "description": "Lead's company"
+    },
+    "source": {
+      "type": "string",
+      "enum": [
+        "qr_scan",
+        "profile_visit",
+        "contact_form",
+        "api"
+      ],
+      "description": "How the lead was captured"
+    },
+    "metadata": {
+      "type": "object",
+      "description": "Additional lead information",
+      "properties": {
+        "location": {
+          "type": "string"
+        },
+        "device": {
+          "type": "string"
+        },
+        "referrer": {
+          "type": "string"
+        },
+        "utm_source": {
+          "type": "string"
+        },
+        "utm_medium": {
+          "type": "string"
+        },
+        "utm_campaign": {
+          "type": "string"
+        }
+      }
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "new",
+        "contacted",
+        "qualified",
+        "converted",
+        "lost"
+      ],
+      "default": "new"
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "notes": {
+      "type": "string",
+      "description": "Notes about this lead"
+    }
+  },
+  "required": [
+    "handle_id",
+    "email"
+  ]
+}

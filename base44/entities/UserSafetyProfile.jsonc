@@ -1,0 +1,108 @@
+{
+  "name": "UserSafetyProfile",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User this safety profile belongs to"
+    },
+    "trust_score": {
+      "type": "number",
+      "default": 1,
+      "description": "AI-calculated trust score (0-1)"
+    },
+    "reputation_factors": {
+      "type": "object",
+      "properties": {
+        "connection_success_rate": {
+          "type": "number"
+        },
+        "report_ratio": {
+          "type": "number"
+        },
+        "positive_feedback": {
+          "type": "number"
+        },
+        "account_age_days": {
+          "type": "number"
+        },
+        "verified_connections": {
+          "type": "number"
+        }
+      },
+      "description": "Factors contributing to reputation"
+    },
+    "safety_settings": {
+      "type": "object",
+      "properties": {
+        "ephemeral_by_default": {
+          "type": "boolean",
+          "default": true
+        },
+        "require_mutual_friends": {
+          "type": "boolean",
+          "default": false
+        },
+        "block_new_accounts": {
+          "type": "boolean",
+          "default": false
+        },
+        "ai_filtering_level": {
+          "type": "string",
+          "enum": [
+            "strict",
+            "moderate",
+            "lenient"
+          ],
+          "default": "moderate"
+        }
+      },
+      "description": "User's safety preferences"
+    },
+    "blocked_users": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Blocked user emails"
+    },
+    "pending_reports": {
+      "type": "number",
+      "default": 0,
+      "description": "Number of unresolved reports against this user"
+    },
+    "last_safety_check": {
+      "type": "string",
+      "description": "Last time AI performed safety analysis"
+    },
+    "warning_flags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Current safety warnings"
+    }
+  },
+  "required": [
+    "user_email"
+  ],
+  "rls": {
+    "read": {
+      "user_email": "{{user.email}}"
+    },
+    "write": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

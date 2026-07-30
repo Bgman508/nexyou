@@ -1,0 +1,98 @@
+{
+  "name": "ContactGroup",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Owner of the contact groups"
+    },
+    "group_name": {
+      "type": "string",
+      "description": "AI-generated or user-defined group name"
+    },
+    "group_type": {
+      "type": "string",
+      "enum": [
+        "friends",
+        "business",
+        "dating",
+        "events",
+        "family",
+        "colleagues",
+        "interests",
+        "location"
+      ],
+      "description": "Type of contact group"
+    },
+    "contacts": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Array of contact emails in this group"
+    },
+    "ai_generated": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this group was created by AI"
+    },
+    "group_color": {
+      "type": "string",
+      "default": "#5A00FF",
+      "description": "Display color for the group"
+    },
+    "auto_add_rules": {
+      "type": "object",
+      "properties": {
+        "keywords": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "connection_types": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "location_based": {
+          "type": "boolean"
+        }
+      },
+      "description": "Rules for automatically adding contacts"
+    },
+    "privacy_level": {
+      "type": "string",
+      "enum": [
+        "private",
+        "shared",
+        "public"
+      ],
+      "default": "private"
+    }
+  },
+  "required": [
+    "user_email",
+    "group_name",
+    "group_type"
+  ],
+  "rls": {
+    "read": {
+      "user_email": "{{user.email}}"
+    },
+    "write": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

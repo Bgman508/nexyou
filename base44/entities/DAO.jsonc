@@ -1,0 +1,70 @@
+{
+  "name": "DAO",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string"
+    },
+    "description": {
+      "type": "string"
+    },
+    "creator_email": {
+      "type": "string"
+    },
+    "members": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "handle": {
+            "type": "string"
+          },
+          "voting_power": {
+            "type": "number",
+            "default": 1
+          }
+        }
+      },
+      "default": []
+    },
+    "treasury_mock": {
+      "type": "number",
+      "default": 0,
+      "description": "Mock treasury balance in USD"
+    },
+    "logo_url": {
+      "type": "string"
+    }
+  },
+  "required": [
+    "name",
+    "creator_email"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "creator_email": "{{user.email}}"
+        },
+        {
+          "members.email": "{{user.email}}"
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "creator_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

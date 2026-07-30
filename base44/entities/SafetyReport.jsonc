@@ -1,0 +1,135 @@
+{
+  "name": "SafetyReport",
+  "type": "object",
+  "properties": {
+    "reporter_email": {
+      "type": "string",
+      "description": "User making the report"
+    },
+    "reported_user_email": {
+      "type": "string",
+      "description": "User being reported"
+    },
+    "reported_handle": {
+      "type": "string",
+      "description": "Handle of reported user"
+    },
+    "report_type": {
+      "type": "string",
+      "enum": [
+        "spam",
+        "harassment",
+        "inappropriate_content",
+        "fake_profile",
+        "scam",
+        "other"
+      ],
+      "description": "Type of safety issue"
+    },
+    "description": {
+      "type": "string",
+      "description": "Details of the report"
+    },
+    "evidence": {
+      "type": "object",
+      "properties": {
+        "screenshots": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "chat_logs": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "context": {
+          "type": "string"
+        }
+      },
+      "description": "Evidence supporting the report"
+    },
+    "severity": {
+      "type": "string",
+      "enum": [
+        "low",
+        "medium",
+        "high",
+        "critical"
+      ],
+      "default": "medium",
+      "description": "AI-assessed severity"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "investigating",
+        "resolved",
+        "dismissed"
+      ],
+      "default": "pending",
+      "description": "Report status"
+    },
+    "ai_analysis": {
+      "type": "object",
+      "properties": {
+        "confidence_score": {
+          "type": "number"
+        },
+        "pattern_match": {
+          "type": "boolean"
+        },
+        "risk_factors": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      },
+      "description": "AI analysis of the report"
+    },
+    "resolution": {
+      "type": "string",
+      "description": "How the report was resolved"
+    },
+    "resolved_by": {
+      "type": "string",
+      "description": "Who resolved the report"
+    }
+  },
+  "required": [
+    "reporter_email",
+    "reported_user_email",
+    "reported_handle",
+    "report_type"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "reporter_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "reporter_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

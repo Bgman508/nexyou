@@ -1,0 +1,79 @@
+{
+  "name": "ConnectedDevice",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Owner of the device"
+    },
+    "device_type": {
+      "type": "string",
+      "enum": [
+        "smartwatch",
+        "smart_ring",
+        "airpods",
+        "car_system",
+        "smart_glasses",
+        "fitness_tracker"
+      ],
+      "description": "Type of connected device"
+    },
+    "device_name": {
+      "type": "string",
+      "description": "User-friendly name for the device"
+    },
+    "device_id": {
+      "type": "string",
+      "description": "Unique identifier for the device"
+    },
+    "sync_settings": {
+      "type": "object",
+      "properties": {
+        "sync_drop_mode": {
+          "type": "boolean",
+          "default": true
+        },
+        "sync_notifications": {
+          "type": "boolean",
+          "default": true
+        },
+        "sync_connections": {
+          "type": "boolean",
+          "default": false
+        },
+        "vibrate_on_nearby_user": {
+          "type": "boolean",
+          "default": true
+        },
+        "ar_overlay_enabled": {
+          "type": "boolean",
+          "default": true
+        },
+        "car_mode_enabled": {
+          "type": "boolean",
+          "default": false
+        }
+      },
+      "description": "What data to sync to this device"
+    },
+    "last_sync": {
+      "type": "string",
+      "description": "Last time device synced data"
+    },
+    "battery_level": {
+      "type": "number",
+      "description": "Last reported battery level (0-100)"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether device is currently connected"
+    }
+  },
+  "required": [
+    "user_email",
+    "device_type",
+    "device_name",
+    "device_id"
+  ]
+}

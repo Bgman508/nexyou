@@ -1,0 +1,113 @@
+{
+  "name": "LifelogEntry",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string"
+    },
+    "timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "entry_type": {
+      "type": "string",
+      "enum": [
+        "connection",
+        "location",
+        "conversation",
+        "activity",
+        "mood",
+        "achievement"
+      ]
+    },
+    "content": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "participants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "location": {
+          "type": "string"
+        },
+        "mood": {
+          "type": "string"
+        },
+        "tags": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "media_urls": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        }
+      }
+    },
+    "privacy_level": {
+      "type": "string",
+      "enum": [
+        "private",
+        "connections",
+        "public"
+      ],
+      "default": "private"
+    },
+    "encrypted": {
+      "type": "boolean",
+      "default": true
+    },
+    "searchable": {
+      "type": "boolean",
+      "default": true
+    },
+    "quantum_safe": {
+      "type": "boolean",
+      "default": false,
+      "description": "Using quantum-resistant encryption"
+    }
+  },
+  "required": [
+    "user_email",
+    "timestamp",
+    "entry_type",
+    "content"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "privacy_level": "public"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

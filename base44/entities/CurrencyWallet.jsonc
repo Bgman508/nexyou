@@ -1,0 +1,119 @@
+{
+  "name": "CurrencyWallet",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Wallet owner's email"
+    },
+    "balances": {
+      "type": "object",
+      "properties": {
+        "USD": {
+          "type": "number",
+          "default": 0
+        },
+        "EUR": {
+          "type": "number",
+          "default": 0
+        },
+        "GBP": {
+          "type": "number",
+          "default": 0
+        },
+        "JPY": {
+          "type": "number",
+          "default": 0
+        },
+        "BTC": {
+          "type": "number",
+          "default": 0
+        },
+        "ETH": {
+          "type": "number",
+          "default": 0
+        },
+        "USDC": {
+          "type": "number",
+          "default": 0
+        }
+      },
+      "description": "Balance in each currency (in smallest units)"
+    },
+    "exchange_rates": {
+      "type": "object",
+      "description": "Current exchange rates relative to USD",
+      "default": {}
+    },
+    "auto_convert": {
+      "type": "boolean",
+      "default": true,
+      "description": "Auto-convert for payments"
+    },
+    "preferred_currency": {
+      "type": "string",
+      "default": "USD"
+    },
+    "recent_exchanges": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "from_currency": {
+            "type": "string"
+          },
+          "to_currency": {
+            "type": "string"
+          },
+          "from_amount": {
+            "type": "number"
+          },
+          "to_amount": {
+            "type": "number"
+          },
+          "exchange_rate": {
+            "type": "number"
+          },
+          "timestamp": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "default": []
+    },
+    "daily_limits": {
+      "type": "object",
+      "properties": {
+        "send_limit_usd": {
+          "type": "number",
+          "default": 10000
+        },
+        "exchange_limit_usd": {
+          "type": "number",
+          "default": 50000
+        }
+      }
+    }
+  },
+  "required": [
+    "user_email"
+  ],
+  "rls": {
+    "read": {
+      "user_email": "{{user.email}}"
+    },
+    "write": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

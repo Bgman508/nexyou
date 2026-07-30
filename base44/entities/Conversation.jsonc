@@ -1,0 +1,44 @@
+{
+  "name": "Conversation",
+  "type": "object",
+  "properties": {
+    "participant_emails": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Emails of the two users in the conversation."
+    },
+    "participant_handles": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Handles of the two users for display purposes."
+    },
+    "participant_avatars": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Avatar URLs of the two users for display purposes."
+    },
+    "last_message_content": {
+      "type": "string",
+      "description": "A snippet of the most recent message."
+    },
+    "last_message_timestamp": {
+      "type": "string",
+      "format": "date-time",
+      "description": "Timestamp of the last message for sorting."
+    },
+    "unread_by": {
+      "type": "string",
+      "description": "Email of the user who has unread messages."
+    }
+  },
+  "required": [
+    "participant_emails",
+    "participant_handles"
+  ]
+}

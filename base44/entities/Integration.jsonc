@@ -1,0 +1,66 @@
+{
+  "name": "Integration",
+  "type": "object",
+  "properties": {
+    "handle_id": {
+      "type": "string",
+      "description": "Handle this integration belongs to"
+    },
+    "type": {
+      "type": "string",
+      "enum": [
+        "webhook",
+        "zapier",
+        "mailchimp",
+        "hubspot",
+        "salesforce",
+        "slack",
+        "discord",
+        "google_analytics"
+      ],
+      "description": "Type of integration"
+    },
+    "name": {
+      "type": "string",
+      "description": "Integration name"
+    },
+    "config": {
+      "type": "object",
+      "description": "Integration-specific configuration",
+      "properties": {
+        "webhook_url": {
+          "type": "string"
+        },
+        "api_key": {
+          "type": "string"
+        },
+        "events": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "filters": {
+          "type": "object"
+        }
+      }
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "last_triggered": {
+      "type": "string",
+      "description": "Last time this integration was triggered"
+    },
+    "trigger_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "handle_id",
+    "type",
+    "name"
+  ]
+}

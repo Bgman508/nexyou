@@ -1,0 +1,108 @@
+{
+  "name": "GroupDrop",
+  "type": "object",
+  "properties": {
+    "name": {
+      "type": "string",
+      "description": "Name of the group/event (e.g. 'Drake Concert', 'Tech Meetup SF')"
+    },
+    "description": {
+      "type": "string",
+      "description": "Description of the event or group"
+    },
+    "creator_email": {
+      "type": "string",
+      "description": "Email of the user who created this group drop"
+    },
+    "creator_handle": {
+      "type": "string",
+      "description": "Handle of the creator"
+    },
+    "access_code": {
+      "type": "string",
+      "description": "Unique code people use to join (e.g. 'DRAKE2024')"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "radius": {
+          "type": "number",
+          "default": 500
+        },
+        "venue_name": {
+          "type": "string"
+        }
+      },
+      "description": "Location-based access (optional)"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": [
+        "party",
+        "concert",
+        "networking",
+        "conference",
+        "class",
+        "meetup",
+        "festival",
+        "other"
+      ],
+      "default": "other",
+      "description": "Type of event for categorization"
+    },
+    "max_participants": {
+      "type": "number",
+      "default": 100,
+      "description": "Maximum number of people who can join"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the group drop is currently active"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this group drop expires"
+    },
+    "settings": {
+      "type": "object",
+      "properties": {
+        "require_approval": {
+          "type": "boolean",
+          "default": false
+        },
+        "location_required": {
+          "type": "boolean",
+          "default": false
+        },
+        "show_real_names": {
+          "type": "boolean",
+          "default": false
+        },
+        "allow_messaging": {
+          "type": "boolean",
+          "default": true
+        }
+      },
+      "description": "Group drop settings"
+    },
+    "participant_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Current number of participants"
+    }
+  },
+  "required": [
+    "name",
+    "creator_email",
+    "creator_handle",
+    "access_code"
+  ]
+}

@@ -1,0 +1,92 @@
+{
+  "name": "CrowdPulse",
+  "type": "object",
+  "properties": {
+    "location": {
+      "type": "object",
+      "properties": {
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "radius": {
+          "type": "number",
+          "default": 500
+        },
+        "location_name": {
+          "type": "string"
+        }
+      }
+    },
+    "pulse_data": {
+      "type": "object",
+      "properties": {
+        "dominant_mood": {
+          "type": "string",
+          "enum": [
+            "excited",
+            "focused",
+            "chill",
+            "energetic",
+            "contemplative",
+            "social",
+            "creative"
+          ]
+        },
+        "activity_level": {
+          "type": "number",
+          "description": "0-100 scale of area activity"
+        },
+        "popular_topics": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "music_vibe": {
+          "type": "string"
+        },
+        "crowd_size": {
+          "type": "string",
+          "enum": [
+            "quiet",
+            "moderate",
+            "busy",
+            "packed"
+          ]
+        },
+        "safety_score": {
+          "type": "number",
+          "description": "0-100 crowd-sourced safety rating"
+        }
+      }
+    },
+    "anonymous_contributors": {
+      "type": "number",
+      "description": "Number of users contributing to this pulse"
+    },
+    "last_updated": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "trending": {
+      "type": "boolean",
+      "default": false,
+      "description": "Whether this area is trending"
+    }
+  },
+  "required": [
+    "location",
+    "pulse_data"
+  ],
+  "rls": {
+    "read": true,
+    "write": {
+      "user_condition": {
+        "role": "admin"
+      }
+    }
+  }
+}

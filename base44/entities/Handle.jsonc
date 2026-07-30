@@ -1,0 +1,105 @@
+{
+  "name": "Handle",
+  "type": "object",
+  "properties": {
+    "handle": {
+      "type": "string",
+      "description": "The unique user handle (e.g., @patrick, @P.Kal)"
+    },
+    "owner_email": {
+      "type": "string",
+      "description": "Email of the user who owns the handle"
+    },
+    "owner_name": {
+      "type": "string",
+      "description": "Display name of the handle owner"
+    },
+    "is_premium": {
+      "type": "boolean",
+      "default": false,
+      "description": "Is this a premium, purchasable handle?"
+    },
+    "active_profile_id": {
+      "type": "string",
+      "description": "The ID of the currently active profile"
+    },
+    "profiles": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "name": {
+            "type": "string"
+          },
+          "icon": {
+            "type": "string"
+          },
+          "routes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "type": {
+                  "type": "string"
+                },
+                "value": {
+                  "type": "string"
+                },
+                "label": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      },
+      "default": [],
+      "description": "All available user-defined profiles (e.g., Personal, Work)"
+    },
+    "bio": {
+      "type": "string",
+      "description": "User's bio/description"
+    },
+    "avatar_url": {
+      "type": "string",
+      "description": "Profile picture URL"
+    },
+    "theme": {
+      "type": "string",
+      "enum": [
+        "default",
+        "dark",
+        "neon",
+        "minimal",
+        "colorful"
+      ],
+      "default": "default",
+      "description": "Profile page theme"
+    },
+    "view_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Total profile views"
+    },
+    "click_count": {
+      "type": "number",
+      "default": 0,
+      "description": "Total route clicks"
+    },
+    "is_public": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether the profile is publicly viewable"
+    }
+  },
+  "required": [
+    "handle",
+    "owner_email"
+  ]
+}

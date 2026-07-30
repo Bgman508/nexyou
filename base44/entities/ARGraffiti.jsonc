@@ -1,0 +1,35 @@
+{
+  "name": "ARGraffiti",
+  "type": "object",
+  "properties": {
+    "creator_email": {
+      "type": "string"
+    },
+    "creator_handle": {
+      "type": "string"
+    },
+    "content": {
+      "type": "string"
+    },
+    "latitude": {
+      "type": "number"
+    },
+    "longitude": {
+      "type": "number"
+    },
+    "location_name": {
+      "type": "string"
+    },
+    "color": {
+      "type": "string",
+      "default": "#00FF9C"
+    }
+  },
+  "required": [
+    "creator_email",
+    "creator_handle",
+    "content",
+    "latitude",
+    "longitude"
+  ]
+}

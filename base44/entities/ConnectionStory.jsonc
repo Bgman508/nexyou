@@ -1,0 +1,111 @@
+{
+  "name": "ConnectionStory",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User who created the story"
+    },
+    "user_handle": {
+      "type": "string",
+      "description": "Handle of the user"
+    },
+    "content_type": {
+      "type": "string",
+      "enum": [
+        "text",
+        "image",
+        "video",
+        "poll",
+        "location"
+      ],
+      "default": "text",
+      "description": "Type of story content"
+    },
+    "content": {
+      "type": "string",
+      "description": "Text content or media URL"
+    },
+    "background_color": {
+      "type": "string",
+      "default": "#5A00FF",
+      "description": "Story background color"
+    },
+    "visible_to": {
+      "type": "string",
+      "enum": [
+        "recent_connections",
+        "all_connections",
+        "specific_users"
+      ],
+      "default": "recent_connections",
+      "description": "Who can see this story"
+    },
+    "connection_window_hours": {
+      "type": "number",
+      "default": 72,
+      "description": "Only connections made within this many hours can see the story"
+    },
+    "specific_user_emails": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Specific users who can see this story"
+    },
+    "expires_at": {
+      "type": "string",
+      "description": "When this story expires (default 24h)"
+    },
+    "views": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "viewer_email": {
+            "type": "string"
+          },
+          "viewed_at": {
+            "type": "string"
+          }
+        }
+      },
+      "default": [],
+      "description": "Who has viewed this story"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    }
+  },
+  "required": [
+    "user_email",
+    "user_handle",
+    "content"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "specific_user_emails": "{{user.email}}"
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

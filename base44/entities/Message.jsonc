@@ -1,0 +1,23 @@
+{
+  "name": "Message",
+  "type": "object",
+  "properties": {
+    "conversation_id": {
+      "type": "string",
+      "description": "The ID of the conversation this message belongs to."
+    },
+    "sender_email": {
+      "type": "string",
+      "description": "Email of the user who sent the message."
+    },
+    "content": {
+      "type": "string",
+      "description": "The text content of the message."
+    }
+  },
+  "required": [
+    "conversation_id",
+    "sender_email",
+    "content"
+  ]
+}

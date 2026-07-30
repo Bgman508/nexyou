@@ -1,0 +1,67 @@
+{
+  "name": "DropSession",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "Email of the user in drop mode"
+    },
+    "handle": {
+      "type": "string",
+      "description": "User's handle for display"
+    },
+    "latitude": {
+      "type": "number",
+      "description": "Current latitude"
+    },
+    "longitude": {
+      "type": "number",
+      "description": "Current longitude"
+    },
+    "status_message": {
+      "type": "string",
+      "description": "Custom status message (e.g. 'At the concert!', 'Looking for study group')"
+    },
+    "mood": {
+      "type": "string",
+      "enum": [
+        "open",
+        "focused",
+        "networking",
+        "party",
+        "study",
+        "chill",
+        "fitness",
+        "car_ride",
+        "studio_session"
+      ],
+      "default": "open",
+      "description": "Current mood/intent"
+    },
+    "visibility_radius": {
+      "type": "number",
+      "default": 100,
+      "description": "How far (in meters) others can see this user"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true,
+      "description": "Whether user is currently in drop mode"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time",
+      "description": "When this drop session expires"
+    },
+    "location_name": {
+      "type": "string",
+      "description": "Friendly name for the location (e.g. 'Madison Square Garden', 'UCLA Campus')"
+    }
+  },
+  "required": [
+    "user_email",
+    "handle",
+    "latitude",
+    "longitude"
+  ]
+}

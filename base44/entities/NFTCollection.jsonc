@@ -1,0 +1,51 @@
+{
+  "name": "NFTCollection",
+  "type": "object",
+  "properties": {
+    "creator_email": {
+      "type": "string"
+    },
+    "name": {
+      "type": "string",
+      "description": "Name of the NFT collection"
+    },
+    "description": {
+      "type": "string"
+    },
+    "symbol": {
+      "type": "string"
+    },
+    "image_url": {
+      "type": "string"
+    },
+    "total_supply": {
+      "type": "number"
+    },
+    "minted_count": {
+      "type": "number",
+      "default": 0
+    }
+  },
+  "required": [
+    "creator_email",
+    "name",
+    "total_supply"
+  ],
+  "rls": {
+    "read": {
+      "creator_email": "{{user.email}}"
+    },
+    "write": {
+      "$or": [
+        {
+          "creator_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

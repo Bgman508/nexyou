@@ -1,0 +1,122 @@
+{
+  "name": "SwarmDecision",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "What is being decided"
+    },
+    "description": {
+      "type": "string"
+    },
+    "creator_email": {
+      "type": "string"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "radius": {
+          "type": "number",
+          "default": 200
+        },
+        "venue_name": {
+          "type": "string"
+        }
+      }
+    },
+    "options": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "text": {
+            "type": "string"
+          },
+          "vote_count": {
+            "type": "number",
+            "default": 0
+          },
+          "percentage": {
+            "type": "number",
+            "default": 0
+          }
+        }
+      }
+    },
+    "votes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "user_id_hash": {
+            "type": "string",
+            "description": "Anonymous hash of user ID"
+          },
+          "option_id": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          }
+        }
+      },
+      "default": []
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "active",
+        "completed",
+        "expired"
+      ],
+      "default": "active"
+    },
+    "expires_at": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "total_participants": {
+      "type": "number",
+      "default": 0
+    },
+    "decision_type": {
+      "type": "string",
+      "enum": [
+        "venue_choice",
+        "music_selection",
+        "group_activity",
+        "emergency_action",
+        "other"
+      ]
+    }
+  },
+  "required": [
+    "title",
+    "creator_email",
+    "options"
+  ],
+  "rls": {
+    "read": true,
+    "write": {
+      "$or": [
+        {
+          "creator_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

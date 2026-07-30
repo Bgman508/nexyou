@@ -1,0 +1,130 @@
+{
+  "name": "MeshNetwork",
+  "type": "object",
+  "properties": {
+    "network_id": {
+      "type": "string",
+      "description": "Unique identifier for the mesh network"
+    },
+    "network_name": {
+      "type": "string",
+      "description": "Human-readable name for the network"
+    },
+    "coordinator_email": {
+      "type": "string",
+      "description": "Email of the user who started this mesh network"
+    },
+    "location": {
+      "type": "object",
+      "properties": {
+        "latitude": {
+          "type": "number"
+        },
+        "longitude": {
+          "type": "number"
+        },
+        "radius": {
+          "type": "number",
+          "default": 500
+        },
+        "location_name": {
+          "type": "string"
+        }
+      },
+      "description": "Geographic center and coverage of the mesh"
+    },
+    "connected_devices": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "device_id": {
+            "type": "string"
+          },
+          "user_email": {
+            "type": "string"
+          },
+          "user_handle": {
+            "type": "string"
+          },
+          "device_type": {
+            "type": "string"
+          },
+          "signal_strength": {
+            "type": "number"
+          },
+          "battery_level": {
+            "type": "number"
+          },
+          "last_seen": {
+            "type": "string"
+          }
+        }
+      },
+      "default": [],
+      "description": "Devices currently connected to this mesh"
+    },
+    "message_queue": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "message_id": {
+            "type": "string"
+          },
+          "sender": {
+            "type": "string"
+          },
+          "recipient": {
+            "type": "string"
+          },
+          "content": {
+            "type": "string"
+          },
+          "timestamp": {
+            "type": "string"
+          },
+          "priority": {
+            "type": "string",
+            "enum": [
+              "low",
+              "normal",
+              "high",
+              "emergency"
+            ]
+          },
+          "delivered": {
+            "type": "boolean",
+            "default": false
+          }
+        }
+      },
+      "default": [],
+      "description": "Messages waiting to be delivered when connection restored"
+    },
+    "network_type": {
+      "type": "string",
+      "enum": [
+        "festival",
+        "emergency",
+        "protest",
+        "event",
+        "general"
+      ],
+      "default": "general",
+      "description": "Type of situation this mesh is for"
+    },
+    "is_active": {
+      "type": "boolean",
+      "default": true
+    },
+    "created_at": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "network_id",
+    "coordinator_email"
+  ]
+}

@@ -1,0 +1,161 @@
+{
+  "name": "MiniApp",
+  "type": "object",
+  "properties": {
+    "app_name": {
+      "type": "string"
+    },
+    "developer_email": {
+      "type": "string"
+    },
+    "category": {
+      "type": "string",
+      "enum": [
+        "games",
+        "productivity",
+        "shopping",
+        "food",
+        "travel",
+        "entertainment",
+        "business",
+        "health"
+      ]
+    },
+    "description": {
+      "type": "string"
+    },
+    "app_url": {
+      "type": "string",
+      "description": "URL to the mini-app"
+    },
+    "icon_url": {
+      "type": "string"
+    },
+    "screenshots": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "version": {
+      "type": "string",
+      "default": "1.0.0"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "review",
+        "approved",
+        "rejected",
+        "suspended"
+      ],
+      "default": "draft"
+    },
+    "permissions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "location",
+          "camera",
+          "contacts",
+          "payments",
+          "push_notifications"
+        ]
+      },
+      "default": []
+    },
+    "revenue_model": {
+      "type": "string",
+      "enum": [
+        "free",
+        "paid",
+        "freemium",
+        "subscription",
+        "in_app_purchase"
+      ]
+    },
+    "price": {
+      "type": "number",
+      "default": 0
+    },
+    "revenue_share": {
+      "type": "number",
+      "default": 0.7,
+      "description": "Developer's share (0.7 = 70%)"
+    },
+    "installs": {
+      "type": "number",
+      "default": 0
+    },
+    "rating": {
+      "type": "number",
+      "default": 0
+    },
+    "reviews": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "user_email": {
+            "type": "string"
+          },
+          "rating": {
+            "type": "number"
+          },
+          "comment": {
+            "type": "string"
+          },
+          "created_date": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "default": []
+    },
+    "tags": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": []
+    },
+    "supported_languages": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [
+        "en"
+      ]
+    },
+    "min_app_version": {
+      "type": "string",
+      "description": "Minimum Nexyou app version required"
+    }
+  },
+  "required": [
+    "app_name",
+    "developer_email",
+    "category",
+    "app_url"
+  ],
+  "rls": {
+    "read": true,
+    "write": {
+      "$or": [
+        {
+          "developer_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

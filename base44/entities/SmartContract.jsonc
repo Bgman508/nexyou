@@ -1,0 +1,97 @@
+{
+  "name": "SmartContract",
+  "type": "object",
+  "properties": {
+    "title": {
+      "type": "string",
+      "description": "Title of the deal or agreement"
+    },
+    "participants": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string"
+          },
+          "handle": {
+            "type": "string"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "pending",
+              "signed",
+              "rejected"
+            ],
+            "default": "pending"
+          }
+        }
+      },
+      "description": "Users involved in the contract"
+    },
+    "terms": {
+      "type": "object",
+      "properties": {
+        "description": {
+          "type": "string"
+        },
+        "revenue_split": {
+          "type": "string"
+        },
+        "responsibilities": {
+          "type": "string"
+        },
+        "completion_date": {
+          "type": "string",
+          "format": "date"
+        }
+      },
+      "description": "The terms of the agreement"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "draft",
+        "pending_signatures",
+        "active",
+        "completed",
+        "voided"
+      ],
+      "default": "draft"
+    },
+    "created_by": {
+      "type": "string",
+      "description": "Email of the user who initiated the contract"
+    }
+  },
+  "required": [
+    "title",
+    "participants",
+    "terms"
+  ],
+  "rls": {
+    "read": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "participants.email": "{{user.email}}"
+        }
+      ]
+    },
+    "write": {
+      "$or": [
+        {
+          "created_by": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,74 @@
+{
+  "name": "UserStats",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User's email"
+    },
+    "level": {
+      "type": "number",
+      "default": 1,
+      "description": "User's current level"
+    },
+    "xp": {
+      "type": "number",
+      "default": 0,
+      "description": "Experience points"
+    },
+    "current_streak": {
+      "type": "number",
+      "default": 0,
+      "description": "Current daily connection streak"
+    },
+    "longest_streak": {
+      "type": "number",
+      "default": 0,
+      "description": "Longest streak achieved"
+    },
+    "badges": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "Earned badges"
+    },
+    "total_connections": {
+      "type": "number",
+      "default": 0,
+      "description": "Total connections made"
+    },
+    "connections_today": {
+      "type": "number",
+      "default": 0,
+      "description": "Connections made today"
+    },
+    "last_connection_date": {
+      "type": "string",
+      "description": "Last connection date for streak calculation"
+    },
+    "connection_locations": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "city": {
+            "type": "string"
+          },
+          "country": {
+            "type": "string"
+          },
+          "count": {
+            "type": "number"
+          }
+        }
+      },
+      "default": [],
+      "description": "Map of connection locations"
+    }
+  },
+  "required": [
+    "user_email"
+  ]
+}

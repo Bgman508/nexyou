@@ -1,0 +1,110 @@
+{
+  "name": "AIAssistantTask",
+  "type": "object",
+  "properties": {
+    "user_email": {
+      "type": "string",
+      "description": "User who requested the task"
+    },
+    "task_type": {
+      "type": "string",
+      "enum": [
+        "book_flight",
+        "schedule_meeting",
+        "order_groceries",
+        "find_restaurant",
+        "make_reservation",
+        "send_reminder",
+        "research_topic"
+      ],
+      "description": "Type of AI task"
+    },
+    "task_description": {
+      "type": "string",
+      "description": "Natural language description of what user wants"
+    },
+    "parameters": {
+      "type": "object",
+      "properties": {
+        "destination": {
+          "type": "string"
+        },
+        "date_preference": {
+          "type": "string"
+        },
+        "budget_range": {
+          "type": "string"
+        },
+        "dietary_restrictions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "meeting_attendees": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "preferences": {
+          "type": "object"
+        }
+      },
+      "description": "Extracted parameters from user request"
+    },
+    "status": {
+      "type": "string",
+      "enum": [
+        "pending",
+        "processing",
+        "awaiting_confirmation",
+        "completed",
+        "failed"
+      ],
+      "default": "pending"
+    },
+    "ai_response": {
+      "type": "string",
+      "description": "AI's response or findings"
+    },
+    "actions_taken": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "default": [],
+      "description": "List of actions the AI performed"
+    },
+    "requires_user_confirmation": {
+      "type": "boolean",
+      "default": false
+    },
+    "estimated_completion": {
+      "type": "string",
+      "format": "date-time"
+    }
+  },
+  "required": [
+    "user_email",
+    "task_type",
+    "task_description"
+  ],
+  "rls": {
+    "read": {
+      "user_email": "{{user.email}}"
+    },
+    "write": {
+      "$or": [
+        {
+          "user_email": "{{user.email}}"
+        },
+        {
+          "user_condition": {
+            "role": "admin"
+          }
+        }
+      ]
+    }
+  }
+}
